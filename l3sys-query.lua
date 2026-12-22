@@ -522,6 +522,30 @@ function cmd_impl.pwd()
   return currentdir()
 end
 
+-- OS Name (avoiding pcall to uname)
+cmd_desc.osname = "Prints the name of the current Operating System"
+
+local BinaryFormat = package.cpath:match("%p[\\|/]?%p(%a+)")
+if BinaryFormat == "dll" then
+  function cmd_impl.osname()
+    return "Windows"
+  end
+elseif BinaryFormat == "so" then
+  function cmd_impl.osname()
+    return "Linux"
+  end
+elseif BinaryFormat == "dylib" then
+  function cmd_impl.osname()
+    return "MacOS"
+  end
+else
+  function cmd_impl.osname()
+    return "unknown"
+  end
+end
+BinaryFormat = nil
+
+
 --
 -- Execute the given command
 --
