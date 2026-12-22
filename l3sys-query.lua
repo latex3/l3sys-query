@@ -98,6 +98,12 @@ local option_list =
         desc  = "[d|f] Select just the directories or files in a listing",
         type  = "string"
       },
+    environment =
+      {
+        cmds = {"getvar"},
+        desc = "Look up environment variables not kpathse variables",
+        type = "boolean"
+      },
     version =
       {
         desc = "Prints version information and exits",
@@ -119,6 +125,7 @@ local dir        = lfs.dir
 
 local os   = os
 local exit = os.exit
+local getenv = os.getenv
 
 local string = string
 local find   = string.find
@@ -133,6 +140,8 @@ local concat = table.concat
 local insert = table.insert
 local sort   = table.sort
 
+local set_program_name = kpse.set_program_name
+local expand_var = kpse.expand_var
 --
 -- Support functions and data
 --
@@ -544,6 +553,24 @@ else
   end
 end
 BinaryFormat = nil
+
+-- Get Environment/kpse Variable
+
+cmd_desc.getvar = "get the value of an Environment or kpse variable."
+
+function cmd_impl.getvar(arg_list)
+  if match(arg_list,"[%s]") then
+    stderr:write("\nOny one variable may be queried\n")
+    exit(1)
+  else
+   if options.environment then
+     return getenv(arg_list)
+   else
+     kpse.set_program_name("luatex")
+     return expand_var("$" .. arg_list)
+    end
+  end
+end
 
 
 --
