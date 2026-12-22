@@ -141,7 +141,7 @@ local insert = table.insert
 local sort   = table.sort
 
 local set_program_name = kpse.set_program_name
-local expand_var = kpse.expand_var
+local var_value = kpse.var_value
 --
 -- Support functions and data
 --
@@ -567,7 +567,7 @@ function cmd_impl.getvar(arg_list)
      return getenv(arg_list)
    else
      kpse.set_program_name("luatex")
-     return expand_var("$" .. arg_list)
+     return var_value(arg_list)
     end
   end
 end
