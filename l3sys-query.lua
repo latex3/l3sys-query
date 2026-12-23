@@ -566,14 +566,14 @@ function cmd_impl.getvar(arg_list)
    if options.environment then
      local v = getenv(arg_list)
      if v == nil then
-       stderr:write( "Variable not set\n")
+       stderr:write("Environment variable not set\n")
      end
      return v
    else
      kpse.set_program_name("luatex")
      local cv = var_value(arg_list)
      if v == nil then
-       stderr:write( "Variable not set\n")
+       stderr:write("KPSE variable not set\n")
      end
      return v
     end
