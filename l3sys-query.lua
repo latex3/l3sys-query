@@ -532,27 +532,29 @@ function cmd_impl.pwd()
 end
 
 -- OS Name (avoiding pcall to uname)
+-- See https://stackoverflow.com/a/30960054/1158383
+
 cmd_desc.osname = "Prints the name of the current Operating System"
 
-local BinaryFormat = package.cpath:match("%p[\\|/]?%p(%a+)")
-if BinaryFormat == "dll" then
+local shared_lib_ext = package.cpath:match("%p[\\|/]?%p(%a+)")
+if shared_lib_ext == "dll" then
   function cmd_impl.osname()
-    return "Windows"
+    return "windows"
   end
-elseif BinaryFormat == "so" then
+elseif shared_lib_ext == "so" then
   function cmd_impl.osname()
-    return "Linux"
+    return "linux"
   end
-elseif BinaryFormat == "dylib" then
+elseif shared_lib_ext == "dylib" then
   function cmd_impl.osname()
-    return "MacOS"
+    return "macos"
   end
 else
   function cmd_impl.osname()
     return "unknown"
   end
 end
-BinaryFormat = nil
+shared_lib_ext = nil
 
 -- Get Environment/kpse Variable
 
