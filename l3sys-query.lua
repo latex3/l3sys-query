@@ -531,30 +531,12 @@ function cmd_impl.pwd()
   return currentdir()
 end
 
--- OS Name (avoiding pcall to uname)
--- See https://stackoverflow.com/a/30960054/1158383
+-- OS Name
 
 cmd_desc.osname = "Prints the name of the current Operating System"
-
-local shared_lib_ext = package.cpath:match("%p[\\|/]?%p(%a+)")
-if shared_lib_ext == "dll" then
-  function cmd_impl.osname()
-    return "windows"
-  end
-elseif shared_lib_ext == "so" then
-  function cmd_impl.osname()
-    return "linux"
-  end
-elseif shared_lib_ext == "dylib" then
-  function cmd_impl.osname()
-    return "macos"
-  end
-else
-  function cmd_impl.osname()
-    return "unknown"
-  end
+function cmd_impl.osname()
+  return os.name == "macosx" and "macos" or os.name
 end
-shared_lib_ext = nil
 
 -- Get Environment/kpse Variable
 
@@ -573,7 +555,7 @@ function cmd_impl.getvar(arg_list)
      return v
    else
      kpse.set_program_name("luatex")
-     local cv = var_value(arg_list)
+     local v = var_value(arg_list)
      if v == nil then
        stderr:write("KPSE variable not set\n")
      end
