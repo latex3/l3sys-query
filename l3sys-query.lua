@@ -554,7 +554,7 @@ function cmd_impl.getvar(arg_list)
      end
      return v
    else
-     kpse.set_program_name("luatex")
+     kpse.set_program_name("luatex", os.getenv("progname") or "luatex")
      local v = var_value(arg_list)
      if v == nil then
        stderr:write("KPSE variable not set\n")
