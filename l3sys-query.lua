@@ -35,8 +35,8 @@ for those people who are interested.
 --
 -- Details of the script itself, etc.
 --
-local copyright = "Copyright (C) 2024 The LaTeX Project"
-local release_date = "2024-04-08"
+local copyright = "Copyright (C) 2024-2026 The LaTeX Project"
+local release_date = "2026-12-24"
 local script_desc = "System queries for LaTeX using Lua\n"
 local script_name = "l3sys-query"
 
@@ -392,7 +392,7 @@ local function help()
   t,longest = format_list(option_list)
   for _,name in ipairs(t) do
     local opt = option_list[name]
-    local filler = rep(" ",longest - name:len() + 1)
+    local filler = rep(" ",longest - name:len())
     if opt.desc then
       if opt.short then
         print("   --" .. name .. "|-" .. opt.short .. filler .. opt.desc)
@@ -540,7 +540,7 @@ end
 
 -- Get Environment/kpse Variable
 
-cmd_desc.getvar = "get the value of an Environment or kpse variable."
+cmd_desc.getvar = "get the value of an environment or kpse variable."
 
 function cmd_impl.getvar(arg_list)
   if match(arg_list,"[%s]") then
