@@ -1,6 +1,6 @@
 # `l3sys-query`: System queries for LaTeX using Lua
 
-Release 2024-04-08
+Release 2026-12-24
 
 ## Overview
 
@@ -14,6 +14,8 @@ restricted shell escape, the standard setting when installing a TeX system.
 The supported queries are
 - `ls`: Directory listing supporting a range of options
 - `pwd`: Obtaining details of the current working directory
+- `osname`: Name denoting the current operating system
+- `getvar`: Get the value of an environment or kpathsearch variable.
 
 ## Issues
 
@@ -31,6 +33,6 @@ of source files for the legal text.
 
 -----
 
-<p>Copyright (C) 2024 The LaTeX Project <br />
-<a href="https://latex-project.org/">https://latex-project.org/</a> <br />
-All rights reserved.</p>
+Copyright (C) 2024-2026 The LaTeX Project  
+[https://latex-project.org/](https://latex-project.org/)  
+All rights reserved.
