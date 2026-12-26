@@ -8,9 +8,11 @@ Changelog](https://keepachangelog.com/en/1.0.0/), this project uses date-based
 
 ## [Unreleased]
 
+## [2026-12-24]
+
 ### Added
 
-- Target `getvar` and `--enviornment` switch
+- Target `getvar` and `--environment` switch
 - Target `osname`
 
 ## [2024-04-08]
@@ -48,7 +50,8 @@ Changelog](https://keepachangelog.com/en/1.0.0/), this project uses date-based
 
 - New script
 
-[Unreleased]: https://github.com/latex3/l3sys-query/compare/2024-04-08...HEAD
+[Unreleased]: https://github.com/latex3/l3sys-query/compare/2026-12-24...HEAD
+[2026-12-24]: https://github.com/latex3/l3sys-query/compare/2024-04-08...2026-12-24
 [2024-04-08]: https://github.com/latex3/l3sys-query/compare/2024-04-03...2024-04-08
 [2024-04-03]: https://github.com/latex3/l3sys-query/compare/2024-03-28...2024-04-03
 [2024-03-28]: https://github.com/latex3/l3sys-query/compare/2024-03-15...2024-03-28
