@@ -45,7 +45,7 @@ for those people who are interested.
   }%
 }
 
-\date{Release 2024-04-08}
+\date{Release 2026-12-24}
 
 \maketitle
 \tableofcontents
@@ -93,6 +93,9 @@ where \texttt{\meta{cmd}} can be one of the following:
   \item ls
   \item ls \meta{args}
   \item pwd
+  \item osname
+  \item getvar
+  \item getvar --environment
 \end{itemize}
 The \meta{cmd} are described below. The result of the \meta{cmd} will be printed
 to the terminal in an interactive run; in normal usage, this will be piped to
@@ -111,6 +114,7 @@ As well as these targets, the script recognizes the options
     than lowest to highest
   \item |--sort| Sets the method used to sort entries returned by |ls|
   \item |--type| Selects the type of entry returned by |ls|
+  \item |--environment| specifies |getvar| should use |os.getenv| rather than the |kpse| library to look up the variable value.
 \end{itemize}
 The action of these options on the appropriate \meta{cmd(s)} is detailed below.
 
@@ -188,6 +192,26 @@ the directory containing the main file, assuming a command such as
 \end{verbatim}
 The \texttt{pwd} command is unaffected by any options.
 
+\subsubsection{\texttt{pwd}}
+
+Returns the current working directory from which \texttt{l3sys-query} is run.
+From within a \TeX{} run, this will (usually) be the directory containing the
+main file, assuming a command such as
+\begin{verbatim}
+  pdflatex main.tex
+\end{verbatim}
+The \texttt{pwd} command is unaffected by any options.
+
+\subsubsection{\texttt{osname}}
+
+Returns the operating system name as returned by the Lua\TeX\ constant
+|os.name| except that macOS is reported as |macos|.
+
+\subsubsection{\texttt{getvalue} [\meta{args}] \meta{Var}}
+Returns the value of \meta{Var} using the |kpse| library, or if
+\meta{args} is |--environment|, the environment variable value is
+queried with |os.getenv|.
+
 \section{Spaces in arguments}
 
 Since \texttt{l3sys-query} is intended primarily for use with restricted shell
@@ -245,7 +269,7 @@ shell, but in restricted shell escape will give an error such as:
 \begin{verbatim}
 ! I can't find file `"|l3sys-query ls '*.png'"'.
 \end{verbatim}
-The \LaTeX{} interfaces described below adust the quoting used depending on the
+The \LaTeX{} interfaces described below adjust the quoting used depending on the
 |shell-escape| status.
 
 \section{The \LaTeX{} interface\label{sec:expl3}}
