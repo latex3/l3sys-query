@@ -7,6 +7,11 @@ Changelog](https://keepachangelog.com/en/1.0.0/), this project uses date-based
 
 ## [Unreleased]
 
+### Added
+
+- Target `getvar` and `--enviornment` switch
+- Target `osname`
+
 ## [2024-04-08]
 
 ### Changed
